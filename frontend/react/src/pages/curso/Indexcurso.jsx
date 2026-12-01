@@ -2,6 +2,12 @@
 import { useState } from 'react'
 import './Stylecurso.css'
 import Lixeira from '../../assets/lixeira.png'
+import {
+  buscarCursos,
+  cadastrarCurso,
+  atualizarCurso,
+  excluirCurso
+} from '../../services/api'
 
 function Curso() {
   return  <div className="curso">

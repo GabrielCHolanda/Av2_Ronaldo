@@ -1,16 +1,15 @@
-
 import express from 'express'
 import cors from 'cors'
+import path from 'path'
+import { fileURLToPath } from 'url'
 
 const app = express()
 
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
 app.use(cors())
 app.use(express.json())
-
-app.get('/', (req, res) => {
-    res.send('Api ta rodando!')
-})
 // ============================
 // BANCO DE DADOS (ARRAYS)
 // ============================
@@ -140,6 +139,45 @@ app.post('/cursos', (req, res) => {
     res.status(201).json(novoCurso)
 })
 
+app.put('/cursos/:id', (req, res) => {
+    const id = Number(req.params.id)
+
+    const curso = cursos.find(c => c.id === id)
+
+    if (!curso) {
+        return res.status(404).json({
+            mensagem: 'Curso não encontrado'
+        })
+    }
+
+    Object.assign(curso, req.body)
+
+    curso.id = id
+
+    res.json({
+        mensagem: 'Curso atualizado com sucesso',
+        curso
+    })
+})
+  
+app.delete('/cursos/:id', (req, res) => {
+    const id = Number(req.params.id)
+
+    const indice = cursos.findIndex(c => c.id === id)
+
+    if (indice === -1) {
+        return res.status(404).json({
+            mensagem: 'Curso não encontrado'
+        })
+    }
+
+    cursos.splice(indice, 1)
+
+    res.json({
+        mensagem: 'Curso excluído com sucesso'
+    })
+})
+
 // ============================
 // PROFESSORES
 // ============================
@@ -167,6 +205,62 @@ app.post('/professores', (req, res) => {
     professores.push(novoProfessor)
 
     res.status(201).json(novoProfessor)
+})
+
+app.put('/professores/:id', (req, res) => {
+    const id = Number(req.params.id)
+
+    const professor = professores.find(p => p.id === id)
+
+    if (!professor) {
+        return res.status(404).json({
+            mensagem: 'Professor não encontrado'
+        })
+    }
+
+    Object.assign(professor, req.body)
+
+    professor.id = id
+
+    res.json({
+        mensagem: 'Professor atualizado com sucesso',
+        professor
+    })
+})
+
+app.delete('/professores/:id', (req, res) => {
+    const id = Number(req.params.id)
+
+    const indice = professores.findIndex(p => p.id === id)
+
+    if (indice === -1) {
+        return res.status(404).json({
+            mensagem: 'Professor não encontrado'
+        })
+    }
+
+    professores.splice(indice, 1)
+
+    res.json({
+        mensagem: 'Professor excluído com sucesso'
+    })
+})
+
+// ============================
+// CONECTAR FRONTEND REACT
+// ============================
+
+const frontendPath = path.join(
+    __dirname,
+    '../frontend/react/dist'
+)
+
+// Entregar os arquivos do React
+app.use(express.static(frontendPath))
+
+// Entregar o React nas demais rotas
+app.get('/{*splat}', (req, res) => {
+    res.sendFile(path.join(frontendPath, 'index.html'))
 })
 
 // ============================

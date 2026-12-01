@@ -1,6 +1,11 @@
 import { useState } from 'react'
 import './Styleprofessor.css'
 import Lixeira from '../../assets/lixeira.png'
+import {
+  buscarAlunos,
+  cadastrarAluno,
+  excluirAluno
+} from '../../services/api'
 
 function Professor() {
   return  <div className="professor">
