@@ -1,14 +1,39 @@
-import { useState } from 'react'
+
+import { Link } from 'react-router-dom'
 import './Stylehome.css'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function Home() {
   return (
-    <>
-      <h1>Welcome to React</h1>
-    </>
+    <div className="home-container">
+
+      <header className="home-header">
+        <h1>AVF Ronaldo</h1>
+        <p>Sistema de gerenciamento acadêmico</p>
+      </header>
+
+      <main className="home-main">
+        <h2>Bem-vindo!</h2>
+        <p>Escolha uma opção abaixo:</p>
+
+        <div className="home-botoes">
+
+          <Link to="/aluno" className="home-button">
+            Aluno
+          </Link>
+
+          <Link to="/professor" className="home-button">
+            Professor
+          </Link>
+
+          <Link to="/curso" className="home-button">
+            Curso
+          </Link>
+
+        </div>
+      </main>
+
+    </div>
   )
 }
 
-export default App
+export default Home

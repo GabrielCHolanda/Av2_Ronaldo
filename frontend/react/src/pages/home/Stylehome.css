@@ -1,0 +1,128 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.home-container {
+  min-height: 100vh;
+  background: #eef2f7;
+  font-family: Arial, sans-serif;
+}
+
+/* Cabeçalho */
+.home-header {
+  background: #1e3a8a;
+  color: white;
+  text-align: center;
+  padding: 35px;
+}
+
+.home-header h1 {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.home-header p {
+  font-size: 16px;
+  color: #dbeafe;
+}
+
+/* Área principal */
+.home-main {
+  padding: 70px 30px;
+  text-align: center;
+}
+
+.home-main h2 {
+  color: #1e293b;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.home-main p {
+  color: #64748b;
+  margin-bottom: 40px;
+}
+
+/* Cards lado a lado */
+.home-botoes {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* Cada card */
+.home-button {
+  width: 260px;
+  min-height: 220px;
+  background: white;
+  border-radius: 18px;
+  border: 2px solid #dbeafe;
+  text-decoration: none;
+  color: #1e3a8a;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+
+  font-size: 22px;
+  font-weight: bold;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+/* Emoji */
+.home-button::before {
+  font-size: 55px;
+}
+
+.home-button:nth-child(1)::before {
+  content: "🎓";
+}
+
+.home-button:nth-child(2)::before {
+  content: "👨‍🏫";
+}
+
+.home-button:nth-child(3)::before {
+  content: "📚";
+}
+
+/* Efeito ao passar o mouse */
+.home-button:hover {
+  background: #1e3a8a;
+  color: white;
+  transform: translateY(-10px);
+  box-shadow: 0 12px 25px rgba(30, 58, 138, 0.2);
+  border-color: #1e3a8a;
+}
+
+/* Celular */
+@media (max-width: 850px) {
+  .home-botoes {
+    gap: 20px;
+  }
+
+  .home-button {
+    width: 220px;
+  }
+}
+
+@media (max-width: 550px) {
+  .home-botoes {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .home-button {
+    width: 100%;
+    max-width: 300px;
+  }
+}

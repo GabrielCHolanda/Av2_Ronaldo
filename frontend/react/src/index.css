@@ -1,9 +1,9 @@
-backgroud.css
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
- font-family: "Roboto", sans-serif;
+  font-family: "Coming Soon", cursive;
+
 }
 
 body {
@@ -11,9 +11,7 @@ body {
   width: 100%;
 background: linear-gradient(
   180deg,
- #9a97e9 0%,
-  rgba(37, 37, 71, 0.8) 100%
+ #5c59ca 0%,
+  rgba(30, 29, 79, 0.8) 100%
   );
-}
-
-
+};

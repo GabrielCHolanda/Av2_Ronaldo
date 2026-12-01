@@ -1,0 +1,130 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.professor {
+  min-height: 100vh;
+  background: #eef2f7;
+  padding: 50px 20px;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+/* Formulário */
+.professor form {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.professor h1 {
+  color: #1e3a8a;
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+/* Campos */
+.professor input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.professor input:focus {
+  border-color: #1e3a8a;
+  box-shadow: 0 0 5px rgba(30, 58, 138, 0.2);
+}
+
+/* Cadastrar */
+.professor form button {
+  padding: 14px;
+  background: #1e3a8a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.professor form button:hover {
+  background: #2563eb;
+}
+
+/* Card do professor */
+.professor > div {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.professor > div > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.professor > div p {
+  color: #334155;
+  font-size: 15px;
+}
+
+/* Lixeira */
+.professor > div button {
+  background: #fee2e2;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.professor > div button:hover {
+  background: #fecaca;
+}
+
+.professor > div button img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+/* Celular */
+@media (max-width: 600px) {
+  .professor {
+    padding: 25px 15px;
+  }
+
+  .professor form {
+    padding: 25px 18px;
+  }
+
+  .professor > div {
+    padding: 18px;
+  }
+}
