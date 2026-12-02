@@ -1,125 +1,152 @@
-
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import './Stylealuno.css'
 import Lixeira from '../../assets/lixeira.png'
 
 import {
   buscarAlunos,
   cadastrarAluno,
+  atualizarAluno,
   excluirAluno
 } from '../../services/api'
 
 function Aluno() {
-  const [alunos, setAlunos] = useState([])
+  const [registros, setRegistros] = useState([])
   const [nome, setNome] = useState('')
   const [curso, setCurso] = useState('')
+  const [idEmEdicao, setIdEmEdicao] = useState(null)
   const [erro, setErro] = useState('')
+  const [ocupado, setOcupado] = useState(true)
 
-  // Buscar alunos no Backend
-  async function carregarAlunos() {
+  async function carregarRegistros() {
     try {
-      const dados = await buscarAlunos()
-      setAlunos(dados)
+      setRegistros(await buscarAlunos())
       setErro('')
-    } catch (error) {
-      console.error(error)
+    } catch {
       setErro('Erro ao carregar alunos.')
     }
   }
 
-  // Executar quando abrir a página
   useEffect(() => {
-    carregarAlunos()
+    let ativo = true
+
+    buscarAlunos()
+      .then((dados) => {
+        if (ativo) setRegistros(dados)
+      })
+      .catch(() => {
+        if (ativo) setErro('Erro ao carregar alunos.')
+      })
+      .finally(() => {
+        if (ativo) setOcupado(false)
+      })
+
+    return () => {
+      ativo = false
+    }
   }, [])
 
-  // Cadastrar aluno
-  async function handleCadastrar(event) {
+  function limparFormulario() {
+    setNome('')
+    setCurso('')
+    setIdEmEdicao(null)
+  }
+
+  function handleEditar(registro) {
+    setNome(registro.nome)
+    setCurso(registro.curso)
+    setIdEmEdicao(registro.id)
+    setErro('')
+  }
+
+  async function handleSalvar(event) {
     event.preventDefault()
 
-    if (!nome.trim() || !curso.trim()) {
-      setErro('Preencha o nome e o curso.')
+    const dados = { nome: nome.trim(), curso: curso.trim() }
+    if (!dados.nome || !dados.curso) {
+      setErro('Preencha os dois campos.')
       return
     }
 
+    setOcupado(true)
     try {
-      await cadastrarAluno({
-        nome: nome,
-        curso: curso
-      })
+      if (idEmEdicao === null) {
+        await cadastrarAluno(dados)
+      } else {
+        await atualizarAluno(idEmEdicao, dados)
+      }
 
-      setNome('')
-      setCurso('')
-      setErro('')
-
-      await carregarAlunos()
-
-    } catch (error) {
-      console.error(error)
-      setErro('Erro ao cadastrar aluno.')
+      limparFormulario()
+      await carregarRegistros()
+    } catch {
+      setErro('Erro ao salvar aluno.')
+    } finally {
+      setOcupado(false)
     }
   }
 
-  // Excluir aluno
   async function handleExcluir(id) {
+    setOcupado(true)
     try {
       await excluirAluno(id)
-      await carregarAlunos()
-    } catch (error) {
-      console.error(error)
+      if (id === idEmEdicao) limparFormulario()
+      await carregarRegistros()
+    } catch {
       setErro('Erro ao excluir aluno.')
+    } finally {
+      setOcupado(false)
     }
   }
 
   return (
     <div className="aluno">
-
-      <form onSubmit={handleCadastrar}>
-        <h1>aluno</h1>
-
+      <form onSubmit={handleSalvar}>
+        <h1>Aluno</h1>
         <input
+          aria-label="Nome do aluno"
           placeholder="Nome do aluno"
           name="nome"
-          type="text"
           value={nome}
           onChange={(event) => setNome(event.target.value)}
+          disabled={ocupado}
+          required
         />
-
         <input
+          aria-label="Curso"
           placeholder="Curso"
           name="curso"
-          type="text"
           value={curso}
           onChange={(event) => setCurso(event.target.value)}
+          disabled={ocupado}
+          required
         />
-
-        <button type="submit">
-          Cadastrar aluno
+        <button type="submit" disabled={ocupado}>
+          {idEmEdicao === null ? 'Cadastrar aluno' : 'Salvar alterações'}
         </button>
+        {idEmEdicao !== null && (
+          <button type="button" onClick={limparFormulario} disabled={ocupado}>
+            Cancelar edição
+          </button>
+        )}
       </form>
 
-      {erro && <p>{erro}</p>}
-
-      <div className="lista-alunos">
-        {alunos.map((aluno) => (
-          <div className="aluno-card" key={aluno.id}>
-
-            <div>
-              <p>ID do aluno: {aluno.id}</p>
-              <p>Nome do aluno: {aluno.nome}</p>
-              <p>Curso: {aluno.curso}</p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => handleExcluir(aluno.id)}
-            >
+      {erro && <p role="alert">{erro}</p>}
+      {registros.map((registro) => (
+        <div key={registro.id}>
+          <div>
+            <p>ID do aluno: {registro.id}</p>
+            <p>Nome do aluno: {registro.nome}</p>
+            <p>Curso: {registro.curso}</p>
+          </div>
+          <div>
+            <button type="button" onClick={() => handleEditar(registro)} disabled={ocupado}>
+              Editar
+            </button>
+            <button type="button" onClick={() => handleExcluir(registro.id)} disabled={ocupado}>
               <img src={Lixeira} alt="Excluir aluno" />
             </button>
-
           </div>
-        ))}
-      </div>
-
+        </div>
+      ))}
     </div>
   )
 }
